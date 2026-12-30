@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>SciEvalBench — 实验诊断</title>
+  <!-- jsDelivr @fontsource only (no Google Fonts) -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/inter@5.1.0/400.css" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/inter@5.1.0/500.css" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/inter@5.1.0/600.css" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/inter@5.1.0/700.css" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/jetbrains-mono@5.1.0/400.css" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/jetbrains-mono@5.1.0/600.css" />
+  <link rel="stylesheet" href="styles.css?v=20261230g" />
+</head>
+<body>
+
+  <!-- Sticky Navigation (Single-language rendered via JS) -->
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a class="brand" href="#top">
+        <span class="brand-glyph" aria-hidden="true">
+          <i class="g1"></i><i class="g2"></i>
+        </span>
+        <span class="brand-name">SciEvalBench</span>
+      </a>
+      <nav class="topnav" id="topnav" aria-label="Primary"></nav>
+      <button type="button" id="lang-toggle" class="lang-switch" aria-label="Switch language">EN</button>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- 1. HERO -->
+    <section class="hero-sec" id="sec-hero"></section>
+
+    <!-- 2. MAIN FLOW ANIMATION (No gene/protein/assay names) -->
+    <section class="flow-sec" id="sec-flow">
+      <div class="container">
+        <div class="sec-header" id="flow-header"></div>
+
+        <div class="flow-stage-card">
+          <!-- Control Toolbar -->
+          <div class="flow-toolbar" id="flow-toolbar">
+            <div class="tb-left">
+              <button type="button" id="btn-play" class="ctrl-btn primary"></button>
+              <button type="button" id="btn-replay" class="ctrl-btn"></button>
+              <label class="wrong-toggle" for="chk-wrong">
+                <input type="checkbox" id="chk-wrong" />
+                <span id="lbl-wrong"></span>
+              </label>
+            </div>
+            <div class="tb-right">
+              <span class="speed-label" id="lbl-speed"></span>
+              <div class="speed-group" role="group" aria-label="Playback speed">
+                <button type="button" class="speed-btn active" data-speed="1">1×</button>
+                <button type="button" class="speed-btn" data-speed="2">2×</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Desktop Horizontal Dual-Swimlane SVG (>= 700px) -->
+          <div class="flow-svg-shell" id="flow-svg-shell">
+            <svg id="flow-svg" viewBox="0 0 1160 462" role="region" aria-label="Benchmark dual-swimlane workflow"></svg>
+          </div>
+
+          <!-- Mobile Stacked Vertical Swimlanes (< 700px) -->
+          <div class="flow-mobile-shell" id="flow-mobile-shell"></div>
+
+          <!-- Reduced-Motion / Keyboard All-Stages Reference Strip -->
+          <div class="flow-all-notes" id="flow-all-notes"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. CONCRETE REAL EXAMPLE (Pair 1: SMAD5 vs RBM25 + 5-line pro story) -->
+    <section class="content-sec alt" id="sec-example"></section>
+
+    <!-- 4. CAUSAL ABLATION & 6-MODEL PILOT -->
+    <section class="content-sec" id="sec-ablation"></section>
+
+    <!-- 5. LANDSCAPE COMPARISON TABLE -->
+    <section class="content-sec alt" id="sec-compare"></section>
+
+    <!-- 6. DATA SOURCES & 24-PAIR SCALE PLAN -->
+    <section class="content-sec" id="sec-data"></section>
+  </main>
+
+  <footer class="site-footer" id="sec-footer"></footer>
+
+  <!-- Native Aspect-Ratio Lightbox for Real ENCODE Blots -->
+  <dialog id="blot-dialog" class="blot-dialog">
+    <div class="dialog-bar">
+      <span id="dialog-caption"></span>
+      <button type="button" id="dialog-close" class="dialog-close" aria-label="Close">×</button>
+    </div>
+    <div class="dialog-stage">
+      <img id="dialog-img" alt="Western blot" />
+    </div>
+  </dialog>
+
+  <script src="app.js?v=20261230g"></script>
+</body>
+</html>
