@@ -3,6 +3,7 @@
   const COPY = {
     zh: {
       langBtn: "EN",
+      vaultBtn: "题库审阅 (120)",
       nav: [
         ["#sec-flow", "运行流程"],
         ["#sec-example", "真实案例"],
@@ -346,6 +347,7 @@
 
     en: {
       langBtn: "中文",
+      vaultBtn: "Task Vault (120)",
       nav: [
         ["#sec-flow", "How It Runs"],
         ["#sec-example", "Real Example"],
@@ -758,6 +760,8 @@
       : "SciEvalBench — Can agents tell a failed experiment from a true negative?";
 
     document.getElementById("lang-toggle").textContent = d.langBtn;
+    const vaultEntry = document.getElementById("vault-entry");
+    if (vaultEntry) vaultEntry.textContent = d.vaultBtn;
     document.getElementById("topnav").innerHTML = d.nav
       .map(([href, label]) => `<a href="${href}">${label}</a>`)
       .join("");

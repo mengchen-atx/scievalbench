@@ -133,6 +133,33 @@ button {
   color: var(--ink);
 }
 
+.topbar-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.vault-entry-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 12px;
+  border-radius: 999px;
+  border: 1px solid var(--indigo-border);
+  background: var(--indigo-soft);
+  color: var(--indigo);
+  text-decoration: none;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  white-space: nowrap;
+  transition: border-color 0.15s, background-color 0.15s;
+}
+.vault-entry-btn:hover {
+  border-color: var(--indigo);
+  background: #e4def7;
+}
+
 .lang-switch {
   padding: 5px 13px;
   border-radius: 999px;
