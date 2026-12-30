@@ -96,15 +96,23 @@
     return new Response(stream).text();
   }
 
+  const GITHUB_RAW_FALLBACK_BASE = "https://raw.githubusercontent.com/mengchen-atx/scievalbench/main/";
+
   async function fetchArrayBufferWithRetry(relUrl) {
+    const cleanRel = relUrl.split("?")[0];
+    const candidates = [
+      relUrl,
+      `${relUrl}${relUrl.includes("?") ? "&" : "?"}retry=${Date.now()}`,
+      `${GITHUB_RAW_FALLBACK_BASE}${cleanRel}?v=${ASSET_VER}`,
+    ];
     let lastErr = null;
-    for (let attempt = 0; attempt < 2; attempt++) {
+    for (let attempt = 0; attempt < candidates.length; attempt++) {
       try {
-        const sep = relUrl.includes("?") ? "&" : "?";
-        const url = attempt === 0 ? relUrl : `${relUrl}${sep}retry=${Date.now()}`;
-        const resp = await fetch(url, { cache: attempt === 0 ? "default" : "reload" });
+        const resp = await fetch(candidates[attempt], {
+          cache: attempt === 0 ? "default" : "reload",
+        });
         if (!resp.ok) {
-          throw new Error(`HTTP ${resp.status} (${relUrl})`);
+          throw new Error(`HTTP ${resp.status} (${candidates[attempt]})`);
         }
         return await resp.arrayBuffer();
       } catch (err) {
