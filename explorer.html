@@ -4,7 +4,7 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="robots" content="noindex, nofollow, noarchive" />
-  <title>SciEvalBench — 120 题候选库审阅工作台</title>
+  <title>SciEvalBench — 全量 124 题图谱与数据审阅工作台</title>
   <!-- jsDelivr @fontsource only (no Google Fonts) -->
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/inter@5.1.0/400.css" />
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/inter@5.1.0/500.css" />
@@ -12,7 +12,7 @@
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/inter@5.1.0/700.css" />
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/jetbrains-mono@5.1.0/400.css" />
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/jetbrains-mono@5.1.0/600.css" />
-  <link rel="stylesheet" href="explorer.css?v=20261230a" />
+  <link rel="stylesheet" href="explorer.css?v=20261230b" />
 </head>
 <body>
 
@@ -24,15 +24,15 @@
         <span>SciEvalBench</span>
       </a>
       <span class="exp-divider" aria-hidden="true">/</span>
-      <span class="exp-page-title">120 题加密审阅台</span>
+      <span class="exp-page-title">全量 124 题 · 156 张原图审阅台</span>
       <a class="exp-back-link" href="index.html">← 返回演示主页</a>
     </div>
 
     <div class="exp-topbar-right" id="vault-toolbar" hidden>
       <div class="mode-group" role="group" aria-label="审阅视角切换">
-        <button type="button" class="mode-btn active" data-mode="blind" title="隐藏 2×2 格位、病因与 _spoiler.md，先看免费表和探针图自己判断">盲审做题视角</button>
-        <button type="button" class="mode-btn" data-mode="brief" title="展示完整 brief.md，仅折叠 _spoiler.md">标准盲审包</button>
-        <button type="button" class="mode-btn" data-mode="god" title="同屏自动展开全部 brief.md 与 _spoiler.md 真值">全开上帝视角</button>
+        <button type="button" class="mode-btn active" data-mode="god" title="默认完整展示全部原图、数据图谱、题面、_spoiler.md 真值与官方档案直链">完整全息分析</button>
+        <button type="button" class="mode-btn" data-mode="brief" title="展示全部原图与完整 brief.md，仅折叠 _spoiler.md">标准盲审包</button>
+        <button type="button" class="mode-btn" data-mode="blind" title="隐藏 2×2 格位、病因与 _spoiler.md，供盲测自评">严格盲测模式</button>
       </div>
       <button type="button" id="btn-export-notes" class="tool-btn" title="导出本地审阅批注 JSON">导出批注</button>
       <label class="tool-btn" for="inp-import-notes" title="导入审阅批注 JSON">
@@ -46,10 +46,10 @@
   <!-- Password Gate Screen (AES-256-GCM Client-Side Decryption) -->
   <main id="gate-screen" class="gate-screen">
     <div class="gate-card">
-      <div class="gate-badge">AES-256-GCM · PBKDF2-SHA256 (250,000 ITER)</div>
-      <h1>候选题目与真值加密审阅库</h1>
+      <div class="gate-badge">AES-256-GCM · PBKDF2-SHA256 · 4 MEDIA SHARDS</div>
+      <h1>全量 124 题实验图谱与真值审阅库</h1>
       <p class="gate-desc">
-        为防止正式评测集与扩展试点（共 <strong>120 道新题、13 个实验模态、149 张诊断图谱</strong>）被公网爬虫收录污染大模型训练语料，所有题面、免费主表、验证图像与 <code>_spoiler.md</code> 真值均经 256 位认证加密存储，仅在你的浏览器本地内存中解密。
+        完整收录 <strong>120 道新题 + 4 道冻结开发集（共 124 题、13 个实验模态、全部 156 张胶图/质控谱图/Run-2 重做图、全部 <code>.tsv</code> 原始表与 <code>_spoiler.md</code> 真值）</strong>。所有图文分片经 256 位认证加密防爬虫污染，输入口令后在浏览器本地直接还原高清原图与交互数据图谱。
       </p>
 
       <form id="unlock-form" class="unlock-form" autocomplete="off">
@@ -66,13 +66,13 @@
           />
           <button type="button" id="btn-toggle-pw" class="pw-eye-btn" aria-label="显示或隐藏口令">显示</button>
         </div>
-        <button type="submit" id="btn-unlock" class="unlock-submit">本地解密并进入审阅台</button>
+        <button type="submit" id="btn-unlock" class="unlock-submit">本地解密并打开全量图谱工作台</button>
         <div id="unlock-status" class="unlock-status" role="status" aria-live="polite"></div>
       </form>
 
       <div class="gate-meta">
-        <span>核心五模态池：104 题（26/26/26/26 绝对对称）</span>
-        <span>v2.0 全科学与生医成像试点：16 题</span>
+        <span>核心五模态池：104 题 (26/26/26/26)</span>
+        <span>v2.0 扩展试点：16 题 · 开发集：4 题</span>
       </div>
     </div>
   </main>
@@ -90,17 +90,17 @@
             type="search"
             id="flt-search"
             class="search-input"
-            placeholder="搜题号 / 登录号 / 细胞系 / 实验室 / 关键词..."
+            placeholder="搜题号 / ENCSR / GSM / Zenodo / 基因 / 病因..."
           />
           <div class="filter-grid">
             <select id="flt-batch" aria-label="按批次筛选"></select>
             <select id="flt-modality" aria-label="按实验模态筛选"></select>
             <select id="flt-grid" aria-label="按 2×2 格位筛选">
-              <option value="all">全部格位 (120)</option>
+              <option value="all">全部格位 (124)</option>
               <option value="真阳性">真阳性 (30)</option>
               <option value="假阳性">假阳性 (30)</option>
-              <option value="假阴性">假阴性 (30)</option>
-              <option value="真阴性">真阴性 (30)</option>
+              <option value="假阴性">假阴性 (32)</option>
+              <option value="真阴性">真阴性 (32)</option>
               <option value="insuff">仅看「证据不足」 (14)</option>
             </select>
             <select id="flt-review" aria-label="按人工审阅状态筛选">
@@ -112,7 +112,7 @@
             </select>
           </div>
           <div class="filter-foot">
-            <span id="flt-count-lbl">显示 120 / 120 题</span>
+            <span id="flt-count-lbl">显示 124 / 124 题</span>
             <button type="button" id="btn-reset-filters" class="link-reset">重置筛选</button>
           </div>
         </div>
@@ -129,13 +129,16 @@
   <dialog id="img-dialog" class="img-dialog">
     <div class="img-dialog-bar">
       <span id="img-dialog-caption"></span>
-      <button type="button" id="img-dialog-close" class="img-dialog-close" aria-label="关闭大图">×</button>
+      <div style="display:inline-flex; gap:8px; align-items:center;">
+        <a id="img-dialog-dl" class="tool-btn" download="figure.png">⬇ 下载原图 PNG</a>
+        <button type="button" id="img-dialog-close" class="img-dialog-close" aria-label="关闭大图">×</button>
+      </div>
     </div>
     <div class="img-dialog-stage">
       <img id="img-dialog-el" alt="Diagnostic figure" />
     </div>
   </dialog>
 
-  <script src="explorer.js?v=20261230a"></script>
+  <script src="explorer.js?v=20261230b"></script>
 </body>
 </html>

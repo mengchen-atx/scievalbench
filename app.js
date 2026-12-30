@@ -3,7 +3,7 @@
   const COPY = {
     zh: {
       langBtn: "EN",
-      vaultBtn: "题库审阅 (120)",
+      vaultBtn: "题库审阅 (124)",
       nav: [
         ["#sec-flow", "运行流程"],
         ["#sec-example", "真实案例"],
@@ -347,7 +347,7 @@
 
     en: {
       langBtn: "中文",
-      vaultBtn: "Task Vault (120)",
+      vaultBtn: "Task Vault (124)",
       nav: [
         ["#sec-flow", "How It Runs"],
         ["#sec-example", "Real Example"],
